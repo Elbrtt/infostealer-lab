@@ -1,0 +1,63 @@
+import json
+import mimetypes
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+
+HOST, PORT = "0.0.0.0", 8000
+BASE_DIR = Path(__file__).parent
+
+STATIC_FILES = {
+    "/": "dashboard.html",
+    "/dashboard.css": "dashboard.css",
+    "/index.js": "index.js",
+}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def _send(self, code=200, body=None):
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers()
+        self.wfile.write(json.dumps(body or {}).encode())
+
+    def _send_file(self, filename):
+        path = BASE_DIR / filename
+        if not path.is_file():
+            return self._send(404, {"error": "file not found"})
+
+        body = path.read_bytes()
+        mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+
+        self.send_response(200)
+        self.send_header("Content-Type", f"{mime}; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        path = self.path.split("?", 1)[0]
+        if path in STATIC_FILES:
+            self._send_file(STATIC_FILES[path])
+        else:
+            self._send(404, {"error": "not found", "path": path})
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", 0))
+        raw = self.rfile.read(length).decode()
+        print(f"POST {self.path}\n{raw}")
+
+        try:
+            data = json.loads(raw) if raw else {}
+        except json.JSONDecodeError:
+            data = {"raw": raw}
+
+        self._send(200, {"received": data})
+
+
+if __name__ == "__main__":
+    server = HTTPServer((HOST, PORT), Handler)
+    print(f"Listening on http://localhost:{PORT}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nKeyboard Interrupted")
