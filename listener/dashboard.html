@@ -4,13 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin · Data client</title>
+  <title>Listener · Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./dashboard.css">
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:wght@500;600&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -20,7 +18,7 @@
   <header class="navbar">
     <div class="container navbar__inner">
       <div class="navbar__brand">
-        foo@server<span>:~/admin</span>
+        Dashboard@Listener<span>:~/admin</span>
       </div>
 
       <div class="navbar__status" id="server-status" data-state="online">
@@ -35,98 +33,46 @@
 
     <section class="page-header">
       <h1 class="page-header__title">Data client</h1>
-      <p class="page-header__prompt">ls ./clients</p>
+      <p class="page-header__prompt">./client monitor</p>
     </section>
 
     <dl class="summary">
       <div class="summary__item">
-        <dt class="summary__label">Total client</dt>
+        <dt class="summary__label">Total client:</dt>
         <dd class="summary__value" id="stat-total">0</dd>
       </div>
 
       <div class="summary__item">
-        <dt class="summary__label">Rata-rata umur</dt>
-        <dd class="summary__value" id="stat-average-age">-</dd>
+        <dt class="summary__label">Connected client:</dt>
+        <dd class="summary__value" id="stat-average-age">0</dd>
       </div>
     </dl>
-
-    <div class="toolbar">
-      <input
-        class="field-input"
-        id="search-input"
-        type="search"
-        placeholder="Cari nama atau deskripsi"
-        aria-label="Cari client"
-      >
-      <button class="btn" id="toggle-all-btn" type="button" data-state="collapsed">
-        Buka semua
-      </button>
-      <button class="btn btn--primary" id="add-client-btn" type="button">
-        Tambah client
-      </button>
-    </div>
-
     <section class="table-wrap">
       <table class="table">
         <thead>
-          <tr>
+          <tr class="table-header">
             <th class="col-toggle" scope="col"><span class="visually-hidden">Detail</span></th>
             <th class="col-id" scope="col">ID</th>
-            <th class="col-name" scope="col">Nama</th>
-            <th class="col-age" scope="col">Umur</th>
-            <th class="col-description" scope="col">Deskripsi</th>
-            <th class="col-actions" scope="col">Aksi</th>
+            <th class="col-name" scope="col">User</th>
+            <th class="col-age" scope="col">Lifespan</th>
+            <th class="col-description" scope="col">OS-release</th>
           </tr>
         </thead>
 
         <tbody id="client-table-body">
-
-          <tr data-id="1" data-expanded="false">
-            <td class="col-toggle">
-              <button class="toggle-btn" type="button" data-action="toggle" aria-expanded="false" aria-label="Tampilkan detail">›</button>
-            </td>
-            <td class="col-id">1</td>
-            <td class="col-name">Budi Santoso</td>
-            <td class="col-age">29</td>
-            <td class="col-description">
-              <p class="description-text">Pemilik toko kopi di Bandung dengan tiga cabang. Butuh sistem pemesanan online yang terhubung ke kasir, laporan penjualan harian, dan notifikasi stok bahan baku. Prioritas utama: selesai sebelum musim liburan akhir tahun.</p>
-            </td>
-            <td class="col-actions">
-              <button class="btn btn--ghost" type="button" data-action="edit">Ubah</button>
-              <button class="btn btn--ghost btn--danger" type="button" data-action="delete">Hapus</button>
-            </td>
-          </tr>
-          <tr data-id="2" data-expanded="false">
-            <td class="col-toggle">
-              <button class="toggle-btn" type="button" data-action="toggle" aria-expanded="false" aria-label="Tampilkan detail">›</button>
-            </td>
-            <td class="col-id">2</td>
-            <td class="col-name">Sari Wulandari</td>
-            <td class="col-age">34</td>
-            <td class="col-description">
-              <p class="description-text">Konsultan desain interior, ingin website portofolio sederhana dengan galeri proyek dan formulir kontak.</p>
-            </td>
-            <td class="col-actions">
-              <button class="btn btn--ghost" type="button" data-action="edit">Ubah</button>
-              <button class="btn btn--ghost btn--danger" type="button" data-action="delete">Hapus</button>
-            </td>
-          </tr>
-          <tr data-id="3" data-expanded="false">
-            <td class="col-toggle">
-              <button class="toggle-btn" type="button" data-action="toggle" aria-expanded="false" aria-label="Tampilkan detail">›</button>
-            </td>
-            <td class="col-id">3</td>
-            <td class="col-name">Rizky Pratama</td>
-            <td class="col-age">23</td>
-            <td class="col-description">
-              <p class="description-text">Mahasiswa, memesan aplikasi pencatat keuangan pribadi. Budget terbatas, jadwal fleksibel, lebih suka komunikasi lewat chat.</p>
-            </td>
-            <td class="col-actions">
-              <button class="btn btn--ghost" type="button" data-action="edit">Ubah</button>
-              <button class="btn btn--ghost btn--danger" type="button" data-action="delete">Hapus</button>
-            </td>
-          </tr>
-
+            <template id="client-row-template">
+              <tr data-expanded="false">
+                <td class="col-toggle">
+                  <button class="toggle-btn" type="button" data-action="toggle" aria-expanded="false" aria-label="Tampilkan detail">›</button>
+                </td>
+                <td class="col-id" data-field="id"></td>
+                <td class="col-name" data-field="nama"></td>
+                <td class="col-age" data-field="umur"></td>
+                <td class="col-description">
+                  <p class="description-text" data-field="description"></p>
+                </td>
+              </tr>
+            </template>
         </tbody>
       </table>
 
@@ -139,7 +85,7 @@
   </main>
 
   <footer class="container footer">
-    <p>Admin panel · hanya untuk penggunaan internal</p>
+    <p>Dashboard · this is only for demonstration purpose</p>
   </footer>
 
   <!-- ========================================================
@@ -200,24 +146,6 @@
 
     </form>
   </dialog>
-
-  <template id="client-row-template">
-    <tr data-expanded="false">
-      <td class="col-toggle">
-        <button class="toggle-btn" type="button" data-action="toggle" aria-expanded="false" aria-label="Tampilkan detail">›</button>
-      </td>
-      <td class="col-id" data-field="id"></td>
-      <td class="col-name" data-field="name"></td>
-      <td class="col-age" data-field="age"></td>
-      <td class="col-description">
-        <p class="description-text" data-field="description"></p>
-      </td>
-      <td class="col-actions">
-        <button class="btn btn--ghost" type="button" data-action="edit">Ubah</button>
-        <button class="btn btn--ghost btn--danger" type="button" data-action="delete">Hapus</button>
-      </td>
-    </tr>
-  </template>
 
   <script src="/index.js" type="module"></script>
 

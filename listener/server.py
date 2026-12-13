@@ -10,6 +10,7 @@ STATIC_FILES = {
     "/": "dashboard.html",
     "/dashboard.css": "dashboard.css",
     "/index.js": "index.js",
+    "/data.json": "data.json",
 }
 
 

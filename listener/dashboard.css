@@ -1,15 +1,16 @@
 :root {
-    --bg:           #141516;
+    --bg:           #161616;
     --surface:      #1a1c1d;
     --surface-2:    #202325;
     --border:       #2d3033;
     --text:         #dcdddc;
     --text-muted:   #888d90;
     --accent:       #e6d79c;
+    --accent2:     #bbb8b0;
     --danger:       #d09292;
 
-    --font-mono:    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    --font-serif:   "IBM Plex Serif", Georgia, "Times New Roman", serif;
+    --font-mono:    "SFMono-Regular", Menlo, Consolas, monospace;
+    --font-serif:   "Inria Serif", sans-serif, "Times New Roman", serif;
 
     --container:    960px;
     --radius:       4px;
@@ -155,7 +156,7 @@ textarea {
 
 .summary__item {
     display: flex;
-    gap: 10px;
+    gap: 4px;
     align-items: baseline;
 }
 
@@ -263,7 +264,7 @@ textarea {
 .table {
     width: 100%;
     border-collapse: collapse;
-    text-align: left;
+    text-align: center;
 }
 
 .table th,
@@ -273,8 +274,9 @@ textarea {
     vertical-align: top;
 }
 
+
 .table thead th {
-    color: var(--text-muted);
+    color: var(--accent2);
     font-weight: 400;
     white-space: nowrap;
 }
@@ -304,12 +306,6 @@ textarea {
 .col-description {
     min-width: 240px;
     color: var(--text-muted);
-}
-
-.col-actions {
-    width: 1%;
-    white-space: nowrap;
-    text-align: right;
 }
 
 /* Kolom toggle (minimize / expand) */
