@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./dashboard.css">
   <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Platypi:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -44,7 +45,7 @@
 
       <div class="summary__item">
         <dt class="summary__label">Connected client:</dt>
-        <dd class="summary__value" id="stat-average-age">0</dd>
+        <dd class="summary__value" id="stat-connected">0</dd>
       </div>
     </dl>
     <section class="table-wrap">
@@ -52,34 +53,29 @@
         <thead>
           <tr class="table-header">
             <th class="col-toggle" scope="col"><span class="visually-hidden">Detail</span></th>
-            <th class="col-id" scope="col">ID</th>
-            <th class="col-name" scope="col">User</th>
-            <th class="col-age" scope="col">Lifespan</th>
+            <th class="col-id" scope="col">IP</th>
+            <th class="col-name" scope="col">Last Connect</th>
+            <th class="col-age" scope="col">Latest Command</th>
             <th class="col-description" scope="col">OS-release</th>
           </tr>
         </thead>
 
         <tbody id="client-table-body">
-            <template id="client-row-template">
-              <tr data-expanded="false">
-                <td class="col-toggle">
-                  <button class="toggle-btn" type="button" data-action="toggle" aria-expanded="false" aria-label="Tampilkan detail">›</button>
-                </td>
-                <td class="col-id" data-field="id"></td>
-                <td class="col-name" data-field="nama"></td>
-                <td class="col-age" data-field="umur"></td>
-                <td class="col-description">
-                  <p class="description-text" data-field="description"></p>
-                </td>
-              </tr>
-            </template>
         </tbody>
       </table>
-
-      <!-- JS: hapus atribut hidden saat data kosong / hasil pencarian kosong -->
-      <p class="empty-state" id="empty-state" hidden>
-        Belum ada client. Klik "Tambah client" untuk menambahkan data pertama.
-      </p>
+      <template id="client-row-template">
+        <tr data-expanded="false">
+          <td class="col-toggle">
+            <button class="toggle-btn" type="button" data-action="toggle" aria-expanded="false" aria-label="Tampilkan detail">›</button>
+          </td>
+          <td class="col-id" data-field="id"></td>
+          <td class="col-name" data-field="nama"></td>
+          <td class="col-age" data-field="umur"></td>
+          <td class="col-description">
+            <p class="description-text" data-field="description"></p>
+          </td>
+        </tr>
+      </template>
     </section>
 
   </main>
@@ -87,65 +83,6 @@
   <footer class="container footer">
     <p>Dashboard · this is only for demonstration purpose</p>
   </footer>
-
-  <!-- ========================================================
-       Dialog tambah / ubah client
-       JS: clientDialog.showModal() untuk membuka, .close() untuk menutup
-       ======================================================== -->
-  <dialog class="dialog" id="client-dialog">
-    <form id="client-form" method="dialog">
-
-      <div class="dialog__header">
-        <h2 class="dialog__title" id="client-dialog-title">Tambah client</h2>
-      </div>
-
-      <div class="dialog__body">
-        <input type="hidden" id="client-id" name="id">
-
-        <div class="field">
-          <label class="field__label" for="client-name">Nama</label>
-          <input
-            class="field-input"
-            id="client-name"
-            name="name"
-            type="text"
-            placeholder="Nama lengkap"
-            required
-          >
-        </div>
-
-        <div class="field">
-          <label class="field__label" for="client-age">Umur</label>
-          <input
-            class="field-input"
-            id="client-age"
-            name="age"
-            type="number"
-            min="0"
-            max="120"
-            placeholder="Contoh: 25"
-            required
-          >
-        </div>
-
-        <div class="field">
-          <label class="field__label" for="client-description">Deskripsi</label>
-          <textarea
-            class="field-textarea"
-            id="client-description"
-            name="description"
-            placeholder="Catatan singkat tentang client"
-          ></textarea>
-        </div>
-      </div>
-
-      <div class="dialog__footer">
-        <button class="btn" id="client-cancel-btn" type="button">Batal</button>
-        <button class="btn btn--primary" id="client-save-btn" type="submit">Simpan</button>
-      </div>
-
-    </form>
-  </dialog>
 
   <script src="/index.js" type="module"></script>
 

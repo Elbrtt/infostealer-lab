@@ -1,4 +1,6 @@
 const tableBody = document.getElementById("client-table-body");
+const totalClient = document.getElementById("stat-total");
+const connectedClient = document.getElementById("stat-connected")
 
 function setExpanded(row, expanded) {
   const btn = row.querySelector('[data-action="toggle"]');
@@ -42,10 +44,21 @@ const init = async () => {
   try {
     const arr = await fetchData();
     renderClient(arr);
+    totalClient.textContent = arr.length;
+    connectedClient.textContent = arr.length;
   }
   catch (error){
     console.error(error);
   }
+
+  console.log("foo");
 }
 
+// {
+//     "ip_address": 192.168.1.1,
+//     "latest_connect": "00:00 UTC",
+//     "latest_command": "echo hello",
+//     "os_release": "Windows 11 22H2"
+// }
 init();
+setInterval(init,3000)

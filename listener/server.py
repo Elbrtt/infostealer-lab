@@ -14,6 +14,24 @@ STATIC_FILES = {
 }
 
 
+def add_data(x: dict):
+    def contains_dupe(x, result):
+        for item in result:
+            if x["id"] == item["id"]:
+                return True
+
+        return False
+
+    with open("data.json", "r", encoding="utf-8") as file:
+        result = json.load(file)
+
+    if not contains_dupe(x, result):
+        result.append(x)
+
+    with open("data.json", "w", encoding="utf-8") as file:
+        json.dump(result, file, indent=4)
+
+
 class Handler(BaseHTTPRequestHandler):
     def _send(self, code=200, body=None):
         self.send_response(code)
@@ -44,11 +62,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
+        # client_ip = self.client_address[0]
         raw = self.rfile.read(length).decode()
         print(f"POST {self.path}\n{raw}")
 
         try:
             data = json.loads(raw) if raw else {}
+            add_data(data)
         except json.JSONDecodeError:
             data = {"raw": raw}
 
