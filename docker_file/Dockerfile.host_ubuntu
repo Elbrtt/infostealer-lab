@@ -1,0 +1,11 @@
+FROM ubuntu:24.04
+
+RUN apt-get update && \
+    apt-get install -y python3 bash && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY payload/commands_simulations.py .
+COPY payload/sample.py .
+ENV SHELL=/bin/bash
+CMD ["/bin/bash","-c","python3 commands_simulations.py & python3 sample.py & wait"]

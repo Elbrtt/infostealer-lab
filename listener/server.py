@@ -35,8 +35,11 @@ def add_data(x: dict, ip_address: str):
 
         return result
 
-    with open("data.json", "r", encoding="utf-8") as file:
-        result = json.load(file)
+    try:
+        with open("data.json", "r", encoding="utf-8") as file:
+            result = json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        result = []
 
     result = append_data(x, result)
 
@@ -89,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     server = HTTPServer((HOST, PORT), Handler)
-    print(f"Listening on http://localhost:{PORT}")
+    print(f"Listening on http://{HOST}:{PORT}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

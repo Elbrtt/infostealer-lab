@@ -52,7 +52,7 @@ const renderClient = (list) => {
         row.querySelector(`[data-field="${field}"]`).textContent = item[field];
 
     }
-    setExpanded(tr, expandedState[item.id] === true);
+    setExpanded(tr, expandedState[item.ip] === true);
     tableBody.appendChild((row));
   });
 }

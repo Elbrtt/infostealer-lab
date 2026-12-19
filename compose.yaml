@@ -1,0 +1,37 @@
+services:
+  listener:
+    build:
+      context: .
+      dockerfile: docker_file/Dockerfile.listener
+    ports:
+      - "2112:8000"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 8000), timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  host_a:
+    build:
+      context: .
+      dockerfile: docker_file/Dockerfile.host_ubuntu
+    depends_on:
+      listener:
+        condition: service_healthy
+
+  host_b:
+    build:
+      context: .
+      dockerfile: docker_file/Dockerfile.host_debian
+    depends_on:
+      listener:
+        condition: service_healthy
+
+  host_c:
+    build:
+      context: .
+      dockerfile: docker_file/Dockerfile.host_ubuntu
+    depends_on:
+      listener:
+        condition: service_healthy

