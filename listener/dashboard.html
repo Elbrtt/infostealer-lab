@@ -55,8 +55,8 @@
             <th class="col-toggle" scope="col"><span class="visually-hidden">Detail</span></th>
             <th class="col-id" scope="col">IP</th>
             <th class="col-name" scope="col">Last Connect</th>
-            <th class="col-age" scope="col">Latest Command</th>
-            <th class="col-description" scope="col">OS-release</th>
+            <th class="col-age" scope="col">OS-release</th>
+            <th class="col-description" scope="col">Latest Session Commands</th>
           </tr>
         </thead>
 
@@ -68,11 +68,11 @@
           <td class="col-toggle">
             <button class="toggle-btn" type="button" data-action="toggle" aria-expanded="false" aria-label="Tampilkan detail">›</button>
           </td>
-          <td class="col-id" data-field="id"></td>
-          <td class="col-name" data-field="nama"></td>
-          <td class="col-age" data-field="umur"></td>
-          <td class="col-description">
-            <p class="description-text" data-field="description"></p>
+          <td class="col-ip" data-field="ip"></td>
+          <td class="col-connect" data-field="connect"></td>
+          <td class="col-os-release" data-field="os-release"></td>
+          <td class="col-commands">
+            <p class="description-text" data-field="commands"></p>
           </td>
         </tr>
       </template>

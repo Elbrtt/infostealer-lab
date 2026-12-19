@@ -8,6 +8,7 @@ function setExpanded(row, expanded) {
   row.dataset.expanded = String(expanded);
   btn.setAttribute("aria-expanded", String(expanded));
   btn.setAttribute("aria-label", expanded ? "Sembunyikan detail" : "Tampilkan detail");
+  expandedState[row.dataset.id] = expanded;
 }
 
 tableBody.addEventListener("click", (event) => {
@@ -24,18 +25,34 @@ const fetchData = async () => {
   return response.json();
 }
 
+const expandedState = {}
 const renderClient = (list) => {
   const template = document.getElementById("client-row-template");
+
   tableBody.replaceChildren();
 
   list.forEach((item) => {
     const row = template.content.cloneNode(true);
-    row.querySelector("tr").dataset.id = item.id;
+    const tr = row.querySelector("tr")
+    tr.dataset.id = item.ip;
 
-    for (const field of ["id", "nama", "umur", "description"]){
-      row.querySelector(`[data-field="${field}"]`).textContent = item[field];
+    for (const field of ["ip", "connect", "commands", "os-release"]){
+      if (field === "commands")
+      {
+        const ol = document.createElement("ol")
+        for (let i of item["commands"])
+        {
+          const li = document.createElement("li");
+          li.textContent = i;
+          ol.appendChild(li);
+        }
+        row.querySelector(`[data-field="${field}"]`).appendChild(ol);
+      }
+      else
+        row.querySelector(`[data-field="${field}"]`).textContent = item[field];
+
     }
-
+    setExpanded(tr, expandedState[item.id] === true);
     tableBody.appendChild((row));
   });
 }
@@ -51,14 +68,7 @@ const init = async () => {
     console.error(error);
   }
 
-  console.log("foo");
 }
 
-// {
-//     "ip_address": 192.168.1.1,
-//     "latest_connect": "00:00 UTC",
-//     "latest_command": "echo hello",
-//     "os_release": "Windows 11 22H2"
-// }
 init();
 setInterval(init,3000)

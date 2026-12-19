@@ -1,5 +1,6 @@
 import json
 import mimetypes
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
@@ -14,19 +15,30 @@ STATIC_FILES = {
 }
 
 
-def add_data(x: dict):
-    def contains_dupe(x, result):
-        for item in result:
-            if x["id"] == item["id"]:
-                return True
+def add_data(x: dict, ip_address: str):
 
-        return False
+    x = {
+        "ip": ip_address,
+        "connect": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        **x,
+    }
+
+    def append_data(x, result):
+        dupe = False
+        for idx, item in enumerate(result):
+            if x["ip"] == item["ip"]:
+                result[idx] = x
+                dupe = True
+
+        if not dupe:
+            result.append(x)
+
+        return result
 
     with open("data.json", "r", encoding="utf-8") as file:
         result = json.load(file)
 
-    if not contains_dupe(x, result):
-        result.append(x)
+    result = append_data(x, result)
 
     with open("data.json", "w", encoding="utf-8") as file:
         json.dump(result, file, indent=4)
@@ -62,13 +74,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
-        # client_ip = self.client_address[0]
+        client_ip = self.client_address[0]
         raw = self.rfile.read(length).decode()
         print(f"POST {self.path}\n{raw}")
 
         try:
             data = json.loads(raw) if raw else {}
-            add_data(data)
+            add_data(data, client_ip)
         except json.JSONDecodeError:
             data = {"raw": raw}
 

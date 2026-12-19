@@ -293,23 +293,28 @@ textarea {
     background: var(--surface-2);
 }
 
-.col-id {
+.col-ip {
     width: 64px;
     color: var(--text-muted);
 }
 
-.col-name {
-    min-width: 140px;
+.col-connect {
+    width: 200px;
     font-weight: 500;
 }
 
-.col-age {
-    width: 80px;
+.col-os-release{
+    width: 150px;
 }
 
-.col-description {
-    min-width: 240px;
+.col-commands{
+    min-width: 200px;
     color: var(--text-muted);
+}
+
+.col-commands ol{
+    margin: 0px 25px;
+    text-align: start;
 }
 
 /* Kolom toggle (minimize / expand) */
