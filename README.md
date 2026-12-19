@@ -8,9 +8,9 @@ This project simulates a simplified infostealer workflow, where multiple hosts c
 
 Before running the lab, make sure you have:
 
-- **Docker** — CLI or Docker Desktop
-- **Git** — CLI or GitHub Desktop
-- **Storage** — Approximately 400–700 MB of free space
+- **Docker** - CLI or Docker Desktop
+- **Git** - CLI or GitHub Desktop
+- **Storage** - Approximately 400–700 MB of free space
 
 ## Getting Started
 
@@ -42,7 +42,7 @@ The centralized listener provides a dashboard for monitoring and viewing simulat
 
 ## Lab Architecture
 
-The environment consists of **four Docker containers**, representing three simulated hosts and one centralized listener.
+The environment consists of 4 containers, representing three simulated hosts and one centralized listener.
 
 Each host runs a different Linux environment, allowing the lab to demonstrate how the same simulation behaves across different distributions.
 
